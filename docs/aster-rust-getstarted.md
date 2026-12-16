@@ -1,4 +1,6 @@
-# Getting started with the `aster` Rust crate
+# Native Rust API in this source snapshot
+
+For the current SDK, start with [your first Rust service](https://sdk.getaster.now/docs/quickstart/rust/).
 
 `aster` is the first-class Rust API for the Aster peer-to-peer stack: a node with
 content-addressed **blobs**, CRDT **docs**, **gossip**, connection **admission**
@@ -14,37 +16,7 @@ interceptors, and cross-binding contract publication).
 
 ## 1. Add the dependency
 
-Released Rust crates are distributed from Aster's public Forgejo Cargo registry.
-Configure the registry in `.cargo/config.toml` and select one released Aster
-version:
-
-```toml
-# .cargo/config.toml
-[registries.aster]
-index = "sparse+https://forge.emrul.dev/api/packages/Aster/cargo/"
-```
-
-```toml
-# Cargo.toml
-[dependencies]
-aster = { version = "0.3", registry = "aster", features = ["rpc"] }
-```
-
-Commit `Cargo.lock` in applications so the resolved patch is reproducible.
-Consumers do not copy Aster's fork pins. See
-[Consuming the Aster Rust SDK](rust-sdk-consumer-guide.md)
-for registry setup, native Iroh/Fory/Salvo interop and version policy.
-
-To define **typed RPC payloads** you also need the Apache Fory derive in scope
-(the `#[derive(ForyStruct)]` macro expands to `::fory_core::` paths, so both
-crates must be direct dependencies):
-
-```toml
-fory-core   = "=1.7.6"
-fory-derive = "=1.7.6"
-```
-
----
+For new applications use [aster-rpc on crates.io](https://crates.io/crates/aster-rpc). Follow [your first Rust service](https://sdk.getaster.now/docs/quickstart/rust/) for the build script and a complete example. The current SDK uses a compiled engine. The code below describes the older source snapshot in this repository.
 
 ## 2. Start a node
 

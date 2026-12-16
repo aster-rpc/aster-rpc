@@ -4,7 +4,7 @@ Native Rust API for **Aster** — peer-to-peer transport built on
 [iroh](https://github.com/n0-computer/iroh): content-addressed blob storage,
 CRDT documents, and gossip pub-sub over QUIC.
 
-This is the supported entry point for Rust consumers. It is an idiomatic facade
+For current applications, use [aster-rpc on crates.io](https://crates.io/crates/aster-rpc). This earlier source snapshot is a facade
 over the internal `aster_transport_core` backend (the Python / TypeScript /
 Go / Java / .NET bindings wrap the same core).
 
@@ -55,25 +55,7 @@ started with `AsterConfig::builder().hooks(true)`.
 
 ## Depending on this crate
 
-Released crates come from Aster's public Forgejo Cargo registry. Configure it
-once per project:
-
-```toml
-# .cargo/config.toml
-[registries.aster]
-index = "sparse+https://forge.emrul.dev/api/packages/Aster/cargo/"
-```
-
-```toml
-# Cargo.toml
-[dependencies]
-aster = { version = "0.3", registry = "aster" }
-```
-
-Use the selected release version rather than copying Aster's private fork
-graph. Advanced Rust consumers can access the exact Iroh/Fory/Salvo stack via
-`aster::native`. See the [Rust SDK consumer guide](../docs/rust-sdk-consumer-guide.md)
-for registry setup and direct-dependency exceptions for proc macros.
+For new applications use [aster-rpc on crates.io](https://crates.io/crates/aster-rpc). Follow [your first Rust service](https://sdk.getaster.now/docs/quickstart/rust/) for the build script and a complete example. The current SDK uses a compiled engine. The crate here describes the older source snapshot in this repository.
 
 ## Preview status
 

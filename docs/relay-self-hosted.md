@@ -17,9 +17,11 @@ that never contacts n0 for air-gapped installs.
 
 ## 1. The image
 
+Replace `registry.example.org` below with your authorised image registry. [Contact Aster](https://getaster.now/contact/) for relay access.
+
 | | |
 |---|---|
-| Image | `forge.emrul.dev/aster/aster-relay:<aster-version>`, linux/amd64 and linux/arm64 |
+| Image | `registry.example.org/aster/aster-relay:<aster-version>`, linux/amd64 and linux/arm64 |
 | Binary | `iroh-relay` built from the iroh fork commit that the same Aster release pins (`[forks.iroh] commit` in `iroh-fork-manifest.toml`), so relay and nodes run the same transport code |
 | Base | `gcr.io/distroless/cc-debian13:nonroot`, pinned by digest: glibc and a CA bundle, no shell, no package manager |
 | User | `65532:65532`; runs with a read-only root filesystem and no capabilities |
@@ -39,7 +41,7 @@ the generic package `aster-relay/<version>`:
 | `trivy-*.json` | the release's vulnerability scans (image and the relay's `Cargo.lock`) |
 | `aster-relay-cosign.pub` | public key that signed this release (signed releases only) |
 
-The `publication.json` is also attached to the Aster release on Forgejo.
+The `publication.json` is also attached to the Aster release in the release catalogue.
 
 ### Verify the signature
 
@@ -49,9 +51,9 @@ logged to a public transparency log, so verification works offline:
 
 ```sh
 cosign verify --key aster-relay-cosign.pub --insecure-ignore-tlog=true \
-  forge.emrul.dev/aster/aster-relay@sha256:<index_digest>
+  registry.example.org/aster/aster-relay@sha256:<index_digest>
 cosign verify-attestation --key aster-relay-cosign.pub --insecure-ignore-tlog=true \
-  --type cyclonedx forge.emrul.dev/aster/aster-relay@sha256:<platform-manifest-digest>
+  --type cyclonedx registry.example.org/aster/aster-relay@sha256:<platform-manifest-digest>
 ```
 
 Check the key's SHA-256 against `cosign_public_key_sha256` in
@@ -63,12 +65,12 @@ signing was configured; rely on the digest from `publication.json`.
 Nothing is pulled from the internet at runtime: the Deployment references the
 image by digest in your own registry. Copying keeps the digest unchanged.
 
-With network access to `forge.emrul.dev` (all platforms, plus signatures):
+With network access to `registry.example.org` (all platforms, plus signatures):
 
 ```sh
-crane copy forge.emrul.dev/aster/aster-relay@sha256:<index_digest> \
+crane copy registry.example.org/aster/aster-relay@sha256:<index_digest> \
   registry.example.internal/aster/aster-relay:<version>
-cosign copy forge.emrul.dev/aster/aster-relay@sha256:<index_digest> \
+cosign copy registry.example.org/aster/aster-relay@sha256:<index_digest> \
   registry.example.internal/aster/aster-relay   # signatures and attestations
 ```
 
@@ -243,8 +245,7 @@ docker buildx build -f deploy/relay/Dockerfile --build-arg IROH_REV="$rev" \
 deploy/relay/smoke-test.sh registry.example.internal/aster/aster-relay:dev
 ```
 
-The builder needs network access to `forge.emrul.dev` (the iroh and noq
-forks), crates.io and Debian mirrors; the resulting image needs none. The
+The builder needs access to the pinned Iroh and noq forks, crates.io and Debian mirrors; the resulting image needs none. The
 smoke test starts the image with the shipped ConfigMap's `config.toml` and a
 throwaway self-signed certificate, checks `/healthz`, `/ping`,
 `/generate_204`, metrics, the served certificate, the non-root user and a

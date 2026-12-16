@@ -10,13 +10,12 @@ address for every service is impractical. A connection can cross network
 boundaries while the application keeps its service contracts and authorization
 rules. Direct connections depend on network conditions; relays provide a fallback.
 
-**The current public preview is 0.3.893.** APIs may change before general
-availability. See [known limitations](docs/KNOWN_ISSUES.md) before adopting it.
+**Aster is in public preview.** APIs may change before general availability. The [known limitations](docs/KNOWN_ISSUES.md) describe this repository’s earlier source snapshot.
 
 - [Documentation](https://sdk.getaster.now/docs/): concepts, tutorials, and API reference.
 - [First service](https://sdk.getaster.now/docs/quickstart/python): Python and TypeScript setup.
-- [Rust guide](docs/aster-rust-getstarted.md): the native Rust API.
-- [Public packages](https://forge.emrul.dev/Aster/-/packages): versioned preview downloads.
+- [Run your first Rust service](https://sdk.getaster.now/docs/quickstart/rust/).
+- [Packages and supported platforms](https://sdk.getaster.now/docs/reference/compatibility/).
 
 ## Language support
 
@@ -26,84 +25,52 @@ allow callers and servers to use different languages.
 
 | Language | Preview distribution |
 | --- | --- |
-| Rust | Source crates in the public Aster Cargo registry |
-| Python | Platform wheels and a source archive on Forgejo |
-| TypeScript | Packages in the Forgejo npm registry |
-| Java | Packages in the Forgejo Maven registry |
-| .NET | Packages in the Forgejo NuGet registry |
-| Go | Binding tested from source; a standalone public Go module is not yet available |
-
-The current tutorials focus on Python and TypeScript. More language examples
-will be added separately. Kotlin is not a separately qualified binding in this preview.
+| Rust | [aster-rpc on crates.io](https://crates.io/crates/aster-rpc) |
+| Python | [aster-rpc on PyPI](https://pypi.org/project/aster-rpc/) |
+| TypeScript | [@aster-rpc/aster on npm](https://www.npmjs.com/package/@aster-rpc/aster) |
+| Java and Kotlin | [Aster Maven repository](https://sdk.getaster.now/docs/bindings/java/) |
+| .NET | [Aster NuGet feed](https://sdk.getaster.now/docs/bindings/dotnet/) |
+| Go | [Build from source](https://sdk.getaster.now/docs/bindings/go/) |
 
 ## Install the preview
 
-Version 0.3.893 is available from Forgejo without a token. This version was not
-published to PyPI or npmjs.org; an unqualified install from those registries may
-select an older release.
-
 ### Python
 
-Download a wheel for your platform from the
-[0.3.893 Python package](https://forge.emrul.dev/Aster/-/packages/generic/aster-python/0.3.893).
-Wheels are available for Linux x86-64 and ARM64, macOS Apple Silicon, and Windows x64.
-
-For example, on **macOS Apple Silicon**, create a virtual environment with
-[uv](https://docs.astral.sh/uv/) and install the wheel directly:
+In a Python 3.9–3.13 virtual environment, run
 
 ```sh
-uv venv
-uv pip install https://forge.emrul.dev/api/packages/Aster/generic/aster-python/0.3.893/aster_rpc-0.3.893-cp39-abi3-macosx_11_0_arm64.whl
-uv run python -c 'import aster; print(aster.__version__)'
+python -m pip install aster-rpc==0.3.2575
 ```
 
-For another platform, use its wheel from the package page. The package also
-provides `SHA256SUMS` for checking downloaded files.
+The wheel includes the engine for Apple Silicon macOS, Windows x64 and Linux (x86-64 or ARM64 with glibc 2.38 or later).
 
 ### TypeScript
 
-Add the Aster registry to your project's `.npmrc`:
-
-```ini
-@aster-rpc:registry=https://forge.emrul.dev/api/packages/Aster/npm/
-```
-
-Then install the preview:
+In your Node.js project, remove any old `@aster-rpc:registry` override from `.npmrc` and run
 
 ```sh
-npm install @aster-rpc/aster@0.3.893
+npm install @aster-rpc/aster@0.3.2575
+npm install --save-dev typescript@^5 @types/node
 ```
 
-The scoped registry setting leaves other npm dependencies on your existing
-registry. Follow the [TypeScript build setup](https://sdk.getaster.now/docs/guides/typescript-build-setup)
-for decorators and generated type metadata.
+Follow the [TypeScript build setup](https://sdk.getaster.now/docs/guides/typescript-build-setup/) to configure the compiler.
 
 ### Rust
 
-Add the registry to `.cargo/config.toml`:
-
-```toml
-[registries.aster]
-index = "sparse+https://forge.emrul.dev/api/packages/Aster/cargo/"
-```
-
-Then add Aster to `Cargo.toml`:
+Follow [your first Rust service](https://sdk.getaster.now/docs/quickstart/rust/) for a complete application, including the build script that locates the shared library. Cargo resolves the following dependencies from crates.io.
 
 ```toml
 [dependencies]
-aster = { version = "=0.3.893", registry = "aster", features = ["rpc"] }
+aster = { package = "aster-rpc", version = "=0.3.2575" }
+aster-sys = "=9.38.2575"
+fory-core = "=1.7.8"
+fory-derive = "=1.7.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
-
-Commit your application's `Cargo.lock`. The
-[Rust consumer guide](docs/rust-sdk-consumer-guide.md) covers Fory payload derives,
-optional features, and direct access to the native dependencies.
 
 ### Java and .NET
 
-The [public package catalogue](https://forge.emrul.dev/Aster/-/packages)
-provides Maven and NuGet packages for 0.3.893. Use the registry configuration
-shown with the package. The .NET binding also depends on
-`Apache.Fory` version `1.7.6-aster.1` from the same Forgejo NuGet feed.
+Download the [JVM example](https://sdk.getaster.now/docs/quickstart/java/) or the [.NET example](https://sdk.getaster.now/docs/quickstart/dotnet/). Both projects include the package source configuration for `packages.getaster.now`.
 
 ## Try a service
 
@@ -111,9 +78,8 @@ Start with the [first-service tutorial](https://sdk.getaster.now/docs/quickstart
 For streaming, sessions, authorization, and cross-language clients, continue to
 [Mission Control](https://sdk.getaster.now/docs/quickstart/mission-control).
 
-The repository includes examples under `examples/python/`,
-`examples/typescript/`, and `examples/rust/`. The tutorials explain the setup and
-credentials each example needs.
+The earlier source snapshot includes examples under `examples/python/`,
+`examples/typescript/`, and `examples/rust/`. Use the linked tutorials for current package examples.
 
 ## Architecture
 
@@ -134,15 +100,7 @@ configuration and boundaries of these layers.
 
 ## Working on the SDK
 
-The workspace contains the `aster` Rust facade, shared code in `core/`,
-foreign-language APIs in `bindings/`, the C ABI in `ffi/`, and tests in `tests/`.
-Some binding sources are not yet included in the public source mirror; use the
-published packages when evaluating the preview.
-
-For a complete development checkout, use the Rust toolchain pinned by
-`rust-toolchain.toml` and follow [CONTRIBUTING.md](CONTRIBUTING.md). Released Rust
-applications use the registry configuration above; they do not need the
-workspace's fork patches.
+This repository contains an earlier source snapshot. For current applications use the packages above. The current engine is supplied as a compiled library. See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute to this repository.
 
 ## License
 
