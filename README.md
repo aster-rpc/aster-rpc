@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Aster RPC has moved to [GetAster/aster-rpc](https://github.com/GetAster/aster-rpc).**
+> Use the [current SDK installation guides](https://sdk.getaster.now/docs/) and [report issues in the new repository](https://github.com/GetAster/aster-rpc/issues).
+> This archive preserves the previous source tree and tags for existing references. The instructions below are historical.
+
 # Aster
 
 Aster is a peer-to-peer SDK for typed RPC, streaming, and shared data. It connects
